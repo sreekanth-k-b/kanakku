@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+    <defs>
+        <!-- Background Dark Gradient -->
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#020204" />
+            <stop offset="100%" stop-color="#08080C" />
+        </linearGradient>
+        
+        <!-- Darker Glassmorphic Card Background Gradient -->
+        <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.03" />
+            <stop offset="100%" stop-color="#000000" stop-opacity="0.5" />
+        </linearGradient>
+        
+        <filter id="auroraGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="36" result="blur" />
+            <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+            </feMerge>
+        </filter>
+        
+        <filter id="neonBlue" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- 1. Apple Concentric Squircle Container (rx = 22.5%) -->
+    <rect width="1024" height="1024" rx="230" fill="url(#bgGrad)" />
+
+    <!-- 2. Dark holographic curved mesh lines -->
+    <g opacity="0.08">
+        <path d="M 0 256 Q 512 350 1024 256" stroke="#00F5FF" stroke-width="1" fill="none" />
+        <path d="M 0 512 Q 512 600 1024 512" stroke="#00F5FF" stroke-width="1" fill="none" />
+        <path d="M 0 768 Q 512 850 1024 768" stroke="#00F5FF" stroke-width="1" fill="none" />
+    </g>
+
+    <!-- 3. Central Glassmorphic Translucent Card -->
+    <g filter="url(#auroraGlow)">
+        <rect x="212" y="212" width="600" height="600" rx="140" fill="url(#glassGrad)" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="1.5" />
+    </g>
+
+    <!-- 4. Overlapping Neon Rings & Spark Logo -->
+    <g filter="url(#neonBlue)">
+        <!-- Intersecting Ring 1 (Left: Neon Cyan Blue) -->
+        <circle cx="452" cy="512" r="160" stroke="#00D2FF" stroke-width="26" stroke-linecap="round" fill="none" />
+        
+        <!-- Intersecting Ring 2 (Right: Neon Purple) -->
+        <circle cx="572" cy="512" r="160" stroke="#7C3AED" stroke-width="26" stroke-linecap="round" fill="none" />
+        
+        <!-- Central Glowing sparkles star -->
+        <g transform="translate(512, 512)">
+            <path d="M -8 -4 L -30 0 L -8 4 L 0 30 L 8 4 L 30 0 L 8 -4 L 0 -30 Z" fill="#FFFFFF" />
+            <circle cx="-16" cy="-16" r="4" fill="#FFFFFF" />
+            <circle cx="16" cy="16" r="4" fill="#FFFFFF" />
+        </g>
+    </g>
+</svg>
